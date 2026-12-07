@@ -1,0 +1,9 @@
+/data/
+/runs/
+/eval_out/
+/checkpoints/
+/output_*/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store

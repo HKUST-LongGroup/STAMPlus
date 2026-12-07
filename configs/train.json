@@ -1,0 +1,66 @@
+{
+ "datasets": [
+  {
+   "name": "refcoco",
+   "path": "instructions/refcoco.json",
+   "repeat": 1
+  },
+  {
+   "name": "refcoco+",
+   "path": "instructions/refcoco+.json",
+   "repeat": 1
+  },
+  {
+   "name": "refcocog",
+   "path": "instructions/refcocog.json",
+   "repeat": 1
+  },
+  {
+   "name": "refclef",
+   "path": "instructions/refclef.json",
+   "repeat": 1
+  },
+  {
+   "name": "grefcoco",
+   "path": "instructions/grefcoco.json",
+   "repeat": 1
+  },
+  {
+   "name": "reasonseg",
+   "path": "instructions/reasonseg.json",
+   "repeat": 10
+  },
+  {
+   "name": "rrsisd",
+   "path": "instructions/rrsisd.json",
+   "repeat": 1,
+   "rs": true
+  },
+  {
+   "name": "earthreason",
+   "path": "instructions/earthreason.json",
+   "repeat": 1,
+   "rs": true
+  },
+  {
+   "name": "muse",
+   "path": "instructions/muse.json",
+   "repeat": 3
+  },
+  {
+   "name": "cocostuff",
+   "path": "instructions/cocostuff.json",
+   "repeat": 1
+  },
+  {
+   "name": "coco_panoptic",
+   "path": "instructions/coco_panoptic.json",
+   "repeat": 1
+  },
+  {
+   "name": "llava",
+   "path": "instructions/llava.json",
+   "repeat": 1
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+# STAMPlus (tested with Python 3.12, CUDA 12.8).
+#   pip install -r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+
+transformers==4.57.1
+trl==0.24.0
+accelerate==1.11.0
+datasets==4.3.0
+huggingface_hub==0.36.2
+safetensors==0.6.2
+qwen-vl-utils==0.0.14
+
+# FlashAttention-4 kernels for train/main.py --fast; without them the PyTorch kernels are used
+flash-attn-4==4.0.0b38
+
+numpy
+scipy
+pillow
+opencv-python-headless
+scikit-image
+pycocotools
+matplotlib
+tqdm
+requests
