@@ -1,7 +1,12 @@
-# STAMPlus
+# STAMPlus — Structured All-Mask Prediction
 
-Structured All-Mask Prediction for MLLM-based segmentation. Phase 1 generates a structured target list; Phase 2
-predicts the masks of all listed targets in one non-autoregressive pass over the mask tokens.
+[Paper · arXiv:2608.02791](https://arxiv.org/abs/2608.02791) · [STAMPlus-2B](https://huggingface.co/JiaZL/STAMPlus-2B) · [Original STAMP](https://github.com/HKUST-LongGroup/STAMP)
+
+## How can a multimodal model segment several instances in parallel?
+
+STAMPlus generates a structured target list and then predicts all listed masks in one parallel pass. The same model supports referring and reasoning segmentation, instance-level requests, open-vocabulary semantic segmentation and remote-sensing images.
+
+For MUSE, compare matched instance masks using gIoU and cIoU. For open-vocabulary segmentation, supply the full class vocabulary and report mIoU. Keep raw and SAM-refined results separate.
 
 ## Installation
 
@@ -110,3 +115,17 @@ pixel is assigned to one of its classes. The protocol details are at the top of 
 MIT (`LICENSE`). `model/segment_anything` and `eval/transforms.py` keep the Apache-2.0 license of Segment Anything,
 `model/modeling_qwen2_vl.py` the Apache-2.0 header of Qwen2-VL, and the data APIs in `data_tools/` the notices of their
 original repositories.
+
+## Citation
+
+```bibtex
+@misc{liu2026STAMPlus,
+  title = {Better, Stronger, Faster, and Broader: Structured All-Mask Prediction for MLLM-Based Segmentation},
+  author = {Jiazhen Liu and Mingkuan Feng and Long Chen},
+  year = {2026},
+  eprint = {2608.02791},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2608.02791}
+}
+```
