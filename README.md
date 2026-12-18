@@ -8,6 +8,12 @@ STAMPlus generates a structured target list and then predicts all listed masks i
 
 For MUSE, compare matched instance masks using gIoU and cIoU. For open-vocabulary segmentation, supply the full class vocabulary and report mIoU. Keep raw and SAM-refined results separate.
 
+## Interactive example
+
+Inspect a raw class map by target ID. The notebook exports a local JSON file for the inspector.
+
+[Interactive demo](https://huggingface.co/spaces/realzL/stamplus-mask-inspector) · [Notebook](https://github.com/jiazhen-code/about.me/blob/main/notebooks/instance_mask_diagnostics.ipynb) · [Open in Colab](https://colab.research.google.com/github/jiazhen-code/about.me/blob/main/notebooks/instance_mask_diagnostics.ipynb) · [Research note](https://jiazhen-code.github.io/about.me/blog/instance-or-semantic/) · [Paper and BibTeX](https://jiazhen-code.github.io/about.me/papers/stamplus/)
+
 ## Installation
 
 ```bash
