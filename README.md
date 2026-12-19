@@ -2,9 +2,13 @@
 
 [Paper · arXiv:2608.02791](https://arxiv.org/abs/2608.02791) · [STAMPlus-2B](https://huggingface.co/JiaZL/STAMPlus-2B) · [Original STAMP](https://github.com/HKUST-LongGroup/STAMP)
 
-## How can a multimodal model segment several instances in parallel?
+## How do I get a separate mask for each object in one instruction?
 
-STAMPlus generates a structured target list and then predicts all listed masks in one parallel pass. The same model supports referring and reasoning segmentation, instance-level requests, open-vocabulary semantic segmentation and remote-sensing images.
+For multi-target reasoning segmentation, STAMPlus first generates a list of targets. Two instances of the same category can have different IDs. For each `<|seg|>` marker, the [mask predictor](https://github.com/HKUST-LongGroup/STAMPlus/blob/b60c22a6c585826ffdba6f751b040d51b1c905e6/segment_predictor.py#L101-L123) scores all listed targets jointly in one forward pass. Generating the list still takes autoregressive decoding.
+
+To decode the raw output, take the highest-scoring class at each grid position. Class 0 is background. To recover the mask for target `k`, select positions where `class_map == k`. Using `class_map > 0` merges all targets into a single foreground mask.
+
+[PixelLM](https://arxiv.org/abs/2312.02228) introduced MUSE for multi-target reasoning segmentation. STAMPlus also supports single-target referring segmentation, open-vocabulary semantic segmentation and remote-sensing images.
 
 For MUSE, compare matched instance masks using gIoU and cIoU. For open-vocabulary segmentation, supply the full class vocabulary and report mIoU. Keep raw and SAM-refined results separate.
 
